@@ -5,13 +5,14 @@ import { productRoutes } from './modules/product/product.route';
 import { cartRoutes } from './modules/cart/cart.route';
 import { orderRoutes } from './modules/order/order.route';
 import { paymentRoutes } from './modules/payment/payment.route';
+import { adminRoutes } from './modules/admin/admin.route';
+import { aiRoutes } from './modules/ai/ai.route';
 
 
 
 
 const app: Application = express();
 
-// মিডলওয়্যার
 app.use(express.json());
 app.use(authRoutes);
 app.use(
@@ -26,9 +27,9 @@ app.use('/api/products', productRoutes);
 app.use('/api/cart', cartRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/payments', paymentRoutes);
+app.use('/api/admin', adminRoutes);
+app.use('/api/ai', aiRoutes);
 
-
-// হেলথ চেক রাউট (সার্ভার ঠিকমতো চলছে কি না দেখার জন্য)
 app.get('/', (req: Request, res: Response) => {
   res.status(200).json({
     success: true,
