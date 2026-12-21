@@ -3,6 +3,7 @@ import cors from 'cors';
 import { authRoutes } from './modules/auth/auth.route';
 import { productRoutes } from './modules/product/product.route';
 import { cartRoutes } from './modules/cart/cart.route';
+import { orderRoutes } from './modules/order/order.route';
 
 
 
@@ -22,6 +23,7 @@ app.use(
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/cart', cartRoutes);
+app.use('/api/orders', orderRoutes);
 
 
 // হেলথ চেক রাউট (সার্ভার ঠিকমতো চলছে কি না দেখার জন্য)
