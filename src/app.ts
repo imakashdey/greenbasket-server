@@ -2,6 +2,11 @@ import express, { Application, Request, Response } from 'express';
 import cors from 'cors';
 import { authRoutes } from './modules/auth/auth.route';
 import { productRoutes } from './modules/product/product.route';
+import { cartRoutes } from './modules/cart/cart.route';
+
+
+
+
 const app: Application = express();
 
 // মিডলওয়্যার
@@ -16,6 +21,8 @@ app.use(
 
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
+app.use('/api/cart', cartRoutes);
+
 
 // হেলথ চেক রাউট (সার্ভার ঠিকমতো চলছে কি না দেখার জন্য)
 app.get('/', (req: Request, res: Response) => {
