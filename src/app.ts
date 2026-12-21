@@ -1,0 +1,23 @@
+import express, { Application, Request, Response } from 'express';
+import cors from 'cors';
+
+const app: Application = express();
+
+// মিডলওয়্যার
+app.use(express.json());
+app.use(
+  cors({
+    origin: [process.env.CLIENT_URL as string, 'http://localhost:3000', 'http://localhost:5173'],
+    credentials: true,
+  })
+);
+
+// হেলথ চেক রাউট (সার্ভার ঠিকমতো চলছে কি না দেখার জন্য)
+app.get('/', (req: Request, res: Response) => {
+  res.status(200).json({
+    success: true,
+    message: 'GreenBasket Server is running smoothly!',
+  });
+});
+
+export default app;
