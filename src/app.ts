@@ -7,7 +7,7 @@ import { orderRoutes } from './modules/order/order.route';
 import { paymentRoutes } from './modules/payment/payment.route';
 import { adminRoutes } from './modules/admin/admin.route';
 import { aiRoutes } from './modules/ai/ai.route';
-
+import { userRoutes } from './modules/user/user.route';
 
 
 
@@ -29,6 +29,8 @@ app.use('/api/orders', orderRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/ai', aiRoutes);
+app.use('/api/users', userRoutes);
+
 
 app.get('/', (req: Request, res: Response) => {
   res.status(200).json({
