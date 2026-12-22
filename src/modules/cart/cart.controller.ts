@@ -30,7 +30,7 @@ export const updateItem = async (req: Request, res: Response) => {
     const { quantity } = req.body;
     const data = await cartService.updateCartItemQuantity(
       req.user!.userId,
-      productId,
+      productId as string,
       Number(quantity)
     );
     return res.status(200).json({
@@ -46,7 +46,7 @@ export const updateItem = async (req: Request, res: Response) => {
 export const removeItem = async (req: Request, res: Response) => {
   try {
     const { productId } = req.params;
-    const data = await cartService.removeCartItem(req.user!.userId, productId);
+    const data = await cartService.removeCartItem(req.user!.userId, productId as string);
     return res.status(200).json({
       success: true,
       message: 'Product removed from cart',

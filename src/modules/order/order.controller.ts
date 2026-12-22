@@ -38,7 +38,10 @@ export const getMyOrders = async (req: Request, res: Response) => {
 
 export const cancelOrder = async (req: Request, res: Response) => {
   try {
-    const order = await orderService.cancelCustomerOrder(req.params.id, req.user!.userId);
+    const order = await orderService.cancelCustomerOrder(
+      req.params.id as string,
+      req.user!.userId
+    );
     return res.status(200).json({
       success: true,
       message: 'Order cancelled successfully',
@@ -71,7 +74,7 @@ export const updateOrderStatus = async (req: Request, res: Response) => {
     }
     const { orderStatus } = req.body;
     const order = await orderService.updateOrderStatusByManager(
-      req.params.id,
+      req.params.id as string,
       storeId,
       orderStatus
     );

@@ -54,7 +54,6 @@ export const createStripeCheckoutSession = async (orderId: string, customerId: s
   }
 
   const session = await getStripe().checkout.sessions.create({
-    payment_method_types: ['card'],
     mode: 'payment',
     line_items: lineItems,
     metadata: {

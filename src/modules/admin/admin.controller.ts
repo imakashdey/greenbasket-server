@@ -31,8 +31,8 @@ export const changeUserRole = async (req: Request, res: Response) => {
         success: false,
         message: 'Role must be customer, manager, or admin',
       });
-    }
-    const user = await adminService.updateUserRole(req.params.id, role);
+    }const user = await adminService.updateUserRole(req.params.id as string, role);
+
     return res.status(200).json({
       success: true,
       message: 'User role updated successfully',

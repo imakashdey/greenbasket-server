@@ -17,7 +17,7 @@ export const getProducts = async (req: Request, res: Response) => {
 
 export const getSingleProduct = async (req: Request, res: Response) => {
   try {
-    const product = await productService.getProductById(req.params.id);
+    const product = await productService.getProductById(req.params.id as string);
     return res.status(200).json({ success: true, data: product });
   } catch (error: any) {
     return res.status(404).json({ success: false, message: error.message });
@@ -64,7 +64,7 @@ export const editProduct = async (req: Request, res: Response) => {
     if (!storeId) {
       return res.status(400).json({ success: false, message: 'No store assigned' });
     }
-    const product = await productService.updateProduct(req.params.id, req.body, storeId);
+    const product = await productService.updateProduct(req.params.id as string, req.body, storeId);
     return res.status(200).json({
       success: true,
       message: 'Product updated successfully',
@@ -82,7 +82,7 @@ export const removeProduct = async (req: Request, res: Response) => {
     if (!storeId) {
       return res.status(400).json({ success: false, message: 'No store assigned' });
     }
-    await productService.deleteProduct(req.params.id, storeId);
+    await productService.deleteProduct(req.params.id as string, storeId);
     return res.status(200).json({
       success: true,
       message: 'Product deleted successfully',
