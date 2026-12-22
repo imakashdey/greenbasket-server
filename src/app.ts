@@ -9,15 +9,16 @@ import { adminRoutes } from './modules/admin/admin.route';
 import { aiRoutes } from './modules/ai/ai.route';
 import { userRoutes } from './modules/user/user.route';
 
-
-
 const app: Application = express();
 
 app.use(express.json());
-app.use(authRoutes);
 app.use(
   cors({
-    origin: [process.env.CLIENT_URL as string, 'http://localhost:3000', 'http://localhost:5173'],
+    origin: [
+      process.env.CLIENT_URL || '',
+      'http://localhost:3000',
+      'http://localhost:5173',
+    ].filter(Boolean),
     credentials: true,
   })
 );
@@ -30,7 +31,6 @@ app.use('/api/payments', paymentRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/users', userRoutes);
-
 
 app.get('/', (req: Request, res: Response) => {
   res.status(200).json({

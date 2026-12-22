@@ -97,3 +97,48 @@ export const loginUser = async (email: string, password: string) => {
     },
   };
 };
+
+export const googleLoginUser = async (payload: {
+  name: string;
+  email: string;
+  photoURL?: string;
+}) => {
+  const normalizedEmail = payload.email.toLowerCase();
+  let user = await User.findOne({ email: normalizedEmail });
+
+  if (!user) {
+    user = await User.create({
+      name: payload.name,
+      email: normalizedEmail,
+      photoUrl: payload.photoURL || '',
+      password: Math.random().toString(36).slice(-12) + 'Aa1!', // random secure placeholder
+      role: 'customer',
+      isActive: true,
+    });
+  } else if (!user.isActive) {
+    throw new Error('Your account has been deactivated by admin');
+  }
+
+  const token = jwt.sign(
+    {
+      userId: user._id.toString(),
+      email: user.email,
+      role: user.role,
+      storeId: user.storeId ? user.storeId.toString() : undefined,
+    },
+    process.env.JWT_SECRET as string,
+    { expiresIn: '7d' }
+  );
+
+  return {
+    token,
+    user: {
+      _id: user._id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      photoUrl: user.photoUrl,
+      storeId: user.storeId,
+    },
+  };
+};
