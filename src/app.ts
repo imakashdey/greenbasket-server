@@ -1,5 +1,6 @@
-import express, { Application, Request, Response } from 'express';
+import express, { Application, Request, Response, NextFunction } from 'express';
 import cors from 'cors';
+import { connectDB } from './config/db';
 import { authRoutes } from './modules/auth/auth.route';
 import { productRoutes } from './modules/product/product.route';
 import { cartRoutes } from './modules/cart/cart.route';
@@ -11,7 +12,7 @@ import { userRoutes } from './modules/user/user.route';
 
 const app: Application = express();
 
-app.use(express.json());
+app.use(express.json({ limit: '10mb' }));
 app.use(
   cors({
     origin: [
@@ -23,6 +24,27 @@ app.use(
   })
 );
 
+app.get('/', (req: Request, res: Response) => {
+  res.status(200).json({
+    success: true,
+    message: 'GreenBasket Server is running smoothly!',
+  });
+});
+
+// Ensure MongoDB is connected before handling any /api/* request on Vercel serverless
+app.use('/api', async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Database connection failed';
+    res.status(500).json({
+      success: false,
+      message,
+    });
+  }
+});
+
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/cart', cartRoutes);
@@ -31,12 +53,5 @@ app.use('/api/payments', paymentRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/users', userRoutes);
-
-app.get('/', (req: Request, res: Response) => {
-  res.status(200).json({
-    success: true,
-    message: 'GreenBasket Server is running smoothly!',
-  });
-});
 
 export default app;
