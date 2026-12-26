@@ -12,14 +12,20 @@ import { userRoutes } from './modules/user/user.route';
 
 const app: Application = express();
 
+const allowedOrigins = [
+  ...(process.env.CLIENT_URL || '')
+    .split(',')
+    .map((u) => u.trim().replace(/\/+$/, ''))
+    .filter(Boolean),
+  'https://greenbasket-client-vbs7.vercel.app',
+  'http://localhost:3000',
+  'http://localhost:5173',
+];
+
 app.use(express.json({ limit: '10mb' }));
 app.use(
   cors({
-    origin: [
-      process.env.CLIENT_URL || '',
-      'http://localhost:3000',
-      'http://localhost:5173',
-    ].filter(Boolean),
+    origin: allowedOrigins,
     credentials: true,
   })
 );
