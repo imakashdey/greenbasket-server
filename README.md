@@ -3,9 +3,17 @@
 ## Purpose
 GreenBasket is an online grocery ordering and delivery platform that connects customers with local grocery stores. This repository contains the backend REST API built with Node.js, Express, TypeScript, and MongoDB.
 
-## Live URL
+## Live URL & Repositories
 - **Server API:** `https://greenbasket-server-omega.vercel.app`
 - **Live Client:** `https://greenbasket-client-vbs7.vercel.app`
+- **Server Repository:** `https://github.com/imakashdey/greenbasket-server`
+- **Client Repository:** `https://github.com/imakashdey/greenbasket-client`
+
+## Demo Credentials
+| Role | Email | Password |
+| --- | --- | --- |
+| **Admin** | `admin@greenbasket.com` | `Admin123` |
+| **Store Manager** | `freshmart.manager@greenbasket.com` | `Manager123` |
 
 ## Key Features
 - **Authentication & RBAC:** Custom JWT authentication with Google Social Login and role-based access control (`customer`, `manager`, `admin`)
@@ -28,7 +36,7 @@ GreenBasket is an online grocery ordering and delivery platform that connects cu
 - `/api/ai` — Gemini AI grocery shopping assistant
 
 ## NPM Packages Used
-- `express`, `cors`, `dotenv`, `mongoose`
+- `express`, `cors`, `dotenv`, `mongoose`, `zod`
 - `jsonwebtoken`, `bcryptjs`
 - `stripe`
 - `typescript`, `tsx`, `@types/express`, `@types/cors`, `@types/node`, `@types/jsonwebtoken`, `@types/bcryptjs`
