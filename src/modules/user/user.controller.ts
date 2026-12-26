@@ -15,11 +15,11 @@ export const getMyProfile = async (req: Request, res: Response) => {
 
 export const updateMyProfile = async (req: Request, res: Response) => {
   try {
-    const { name, photoURL, storeName } = req.body;
+    const { name, photoURL, photoUrl } = req.body;
+    const nextPhoto = photoUrl !== undefined ? photoUrl : photoURL;
     const updateData: Record<string, any> = {};
     if (name) updateData.name = name;
-    if (photoURL !== undefined) updateData.photoURL = photoURL;
-    if (storeName !== undefined) updateData.storeName = storeName;
+    if (nextPhoto !== undefined) updateData.photoUrl = nextPhoto;
 
     const user = await User.findByIdAndUpdate(
       req.user!.userId,
